@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Asmii ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff416c,#1a1a1a);
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+}
+
+/* Button */
+button{
+  padding:15px 35px;
+  font-size:22px;
+  border:none;
+  border-radius:40px;
+  background:#ff1e56;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 20px #ff1e56;
+}
+
+/* Heart container */
+.heart-container{
+  display:none;
+  position:absolute;
+  text-align:center;
+  animation:fadeIn 2s ease-in-out forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* Heart shape */
+.heart{
+  width:200px;
+  height:200px;
+  background:red;
+  position:relative;
+  transform:rotate(-45deg);
+  margin:auto;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{
+  0%{transform:rotate(-45deg) scale(1);}
+  50%{transform:rotate(-45deg) scale(1.15);}
+  100%{transform:rotate(-45deg) scale(1);}
+}
+
+.heart:before,
+.heart:after{
+  content:"";
+  width:200px;
+  height:200px;
+  background:red;
+  border-radius:50%;
+  position:absolute;
+}
+
+.heart:before{
+  top:-100px;
+  left:0;
+}
+
+.heart:after{
+  left:100px;
+  top:0;
+}
+
+/* Text fixed straight */
+.text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  color:white;
+  font-size:24px;
+  font-weight:bold;
+  text-align:center;
+  text-shadow:0 0 10px white, 0 0 20px pink;
+  z-index:10;
+}
+
+/* Floating hearts */
+.floating-heart{
+  position:absolute;
+  color:#ff4d6d;
+  font-size:20px;
+  animation:floatUp 5s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-800px);
+    opacity:0;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<button onclick="startLove()">Click karo ❤️</button>
+
+<div class="heart-container" id="heartBox">
+  <div class="heart"></div>
+  <div class="text">Sorry Asmii ❤️</div>
+</div>
+
+<script>
+function startLove(){
+  document.querySelector("button").style.display="none";
+  document.getElementById("heartBox").style.display="block";
+  createHearts();
+}
+
+function createHearts(){
+  setInterval(function(){
+    var heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    heart.style.fontSize = (Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(function(){
+      heart.remove();
+    },5000);
+
+  },300);
+}
+</script>
+
+</body>
+</html>
